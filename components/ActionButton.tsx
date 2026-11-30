@@ -16,7 +16,10 @@ interface customerProps {
   };
 }
 
+
 function ActionButton({ customer }: customerProps) {
+
+
   const router = useRouter();
 
   const deHandler = async (customerId: string, isActive: boolean) => {
@@ -52,7 +55,7 @@ function ActionButton({ customer }: customerProps) {
         className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-blue-200 bg-blue-50 text-blue-600 shadow-sm transition-all duration-200 hover:border-blue-300 hover:bg-blue-100 hover:text-blue-700 active:scale-95"
       >
         <Link
-          href={ROUTES.CUSTOMERACC}
+          href={ROUTES.CUSTOMERACC(customer._id.toString())}
           className="flex h-full w-full items-center justify-center"
         >
           <MdOutlineRemoveRedEye size={18} />

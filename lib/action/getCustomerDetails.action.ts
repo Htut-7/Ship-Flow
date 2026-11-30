@@ -14,7 +14,7 @@ export async function getCustomerDetails(params: {
 }): Promise<{
   success: boolean;
   data?: {
-    customer: IUser[];
+    customer: IUser;
     shipment: IShipement[];
     isNext?: boolean;
   };
@@ -61,7 +61,7 @@ export async function getCustomerDetails(params: {
       success: true,
       data: {
         shipment: JSON.parse(JSON.stringify(shipment)),
-        customer,
+        customer: JSON.parse(JSON.stringify(customer)),
         isNext,
       },
     };

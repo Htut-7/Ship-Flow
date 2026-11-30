@@ -19,7 +19,7 @@ const ROUTES = {
   CUSTOMERS: "/admin/customers",
   CHECKRIDERS: "/admin/checkRiders",
   RIDERAPP: "/admin/riderApp",
-  CUSTOMERACC: "/admin/customers/customerAccounts",
+  CUSTOMERACC: (id: string)=> `/admin/customers/${id}` ,
 
   // PROFILE ROUTES
   PROFILE: "/profile",
