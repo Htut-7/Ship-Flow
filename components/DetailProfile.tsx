@@ -21,6 +21,7 @@ async function DetailProfile({
 
   const customer = result.data?.customer;
   const shipment = result.data?.shipment || [];
+  const statistics= result.data?.statistics;
 
   if (!customer) {
     throw new Error("Customer not found");
@@ -181,7 +182,7 @@ async function DetailProfile({
 
                       <td className="whitespace-nowrap px-6 py-5">
                         <p className="text-sm font-bold text-slate-800">
-                          {item.deliveryFee}
+                          {item.deliveryFee} MMK
                         </p>
                       </td>
                     </tr>
@@ -216,6 +217,160 @@ async function DetailProfile({
             </div>
           )}
         </div>
+
+       
+<div className="space-y-5">
+  <div>
+    <p className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-600">
+      Shipment Overview
+    </p>
+    <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-900">
+      Shipment Statistics
+    </h2>
+    <p className="mt-1 text-sm text-slate-500">
+      Overview of this customer&apos;s shipment activity and delivery progress.
+    </p>
+  </div>
+
+  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+    <div className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg">
+      <div className="flex items-center justify-between">
+        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+          <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+          </svg>
+        </div>
+        <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+          All time
+        </span>
+      </div>
+      <p className="mt-6 text-sm font-medium text-slate-500">
+        Total Shipments
+      </p>
+      <h3 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
+        {statistics?.total ?? 0}
+      </h3>
+      <p className="mt-2 text-xs text-slate-400">
+        Total shipments created
+      </p>
+    </div>
+
+    <div className="group rounded-2xl border border-amber-200 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg">
+      <div className="flex items-center justify-between">
+        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+          <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+            <circle cx="12" cy="12" r="9" />
+            <path strokeLinecap="round" strokeLinejoin="round" d="M12 7v5l3 2" />
+          </svg>
+        </div>
+        <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700">
+          Awaiting
+        </span>
+      </div>
+      <p className="mt-6 text-sm font-medium text-slate-500">
+        Pending Shipments
+      </p>
+      <h3 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
+        {statistics?.pending ?? 0}
+      </h3>
+      <p className="mt-2 text-xs text-slate-400">
+        Waiting for admin approval
+      </p>
+    </div>
+
+    <div className="group rounded-2xl border border-sky-200 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg">
+      <div className="flex items-center justify-between">
+        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-sky-50 text-sky-600">
+          <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M3 12h13m0 0l-4-4m4 4l-4 4m4-9h3a2 2 0 012 2v5a2 2 0 01-2 2h-3" />
+          </svg>
+        </div>
+        <span className="rounded-full bg-sky-50 px-3 py-1 text-xs font-semibold text-sky-700">
+          Active
+        </span>
+      </div>
+      <p className="mt-6 text-sm font-medium text-slate-500">
+        In Transit
+      </p>
+      <h3 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
+        {statistics?.in_transit ?? 0}
+      </h3>
+      <p className="mt-2 text-xs text-slate-400">
+        Currently on the way
+      </p>
+    </div>
+
+    <div className="group rounded-2xl border border-emerald-200 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg">
+      <div className="flex items-center justify-between">
+        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+          <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M5 12l4 4L19 6" />
+            <circle cx="12" cy="12" r="9" />
+          </svg>
+        </div>
+        <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+          Completed
+        </span>
+      </div>
+      <p className="mt-6 text-sm font-medium text-slate-500">
+        Delivered Shipments
+      </p>
+      <h3 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
+        {statistics?.delivered ?? 0}
+      </h3>
+      <p className="mt-2 text-xs text-slate-400">
+        Successfully delivered
+      </p>
+    </div>
+  </div>
+
+  <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <h3 className="text-lg font-bold text-slate-900">
+          Other Shipment Statuses
+        </h3>
+        <p className="mt-1 text-sm text-slate-500">
+          Additional shipment activity breakdown.
+        </p>
+      </div>
+      <span className="text-xs font-medium text-slate-400">
+        Customer overview
+      </span>
+    </div>
+
+    <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="rounded-xl bg-slate-50 p-4">
+        <p className="text-sm font-medium text-slate-500">Confirmed</p>
+        <p className="mt-2 text-2xl font-bold text-slate-900">
+          {statistics?.confirmed ?? 0}
+        </p>
+      </div>
+
+      <div className="rounded-xl bg-slate-50 p-4">
+        <p className="text-sm font-medium text-slate-500">Assigned</p>
+        <p className="mt-2 text-2xl font-bold text-slate-900">
+          {statistics?.assigned ?? 0}
+        </p>
+      </div>
+
+      <div className="rounded-xl bg-slate-50 p-4">
+        <p className="text-sm font-medium text-slate-500">Picked Up</p>
+        <p className="mt-2 text-2xl font-bold text-slate-900">
+          {statistics?.picked_up ?? 0}
+        </p>
+      </div>
+
+      <div className="rounded-xl bg-slate-50 p-4">
+        <p className="text-sm font-medium text-slate-500">Cancelled</p>
+        <p className="mt-2 text-2xl font-bold text-red-600">
+          {statistics?.cancelled ?? 0}
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
       </div>
     </div>
   );

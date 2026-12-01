@@ -17,6 +17,17 @@ export async function getCustomerDetails(params: {
     customer: IUser;
     shipment: IShipement[];
     isNext?: boolean;
+    statistics: {
+      total: number;
+      pending: number;
+      confirmed: number;
+      assigned: number;
+      picked_up: number;
+      in_transit: number;
+      delivered: number;
+      cancelled: number;
+      failed: number;
+    };
   };
   message?: string;
   details?: object | null;
@@ -33,10 +44,10 @@ export async function getCustomerDetails(params: {
 
   try {
     const validatedData = validateBody(params, getCustomerDetailsSchema);
-    const { customerId,page=1,pageSize=10 } = validatedData;
+    const { customerId, page = 1, pageSize = 10 } = validatedData;
 
-    const skip=(Number(page)-1)*Number(pageSize);
-    const limit=Number(pageSize);
+    const skip = (Number(page) - 1) * Number(pageSize);
+    const limit = Number(pageSize);
 
     const customer = await User.findOne({
       _id: customerId,
@@ -47,15 +58,73 @@ export async function getCustomerDetails(params: {
       throw new Error("Customer not found");
     }
 
-    const totalShipments = await Shipment.countDocuments({customerId: customerId});
+    const totalShipments = await Shipment.countDocuments({
+      customerId: customerId,
+    });
     const shipment = await Shipment.find({
       customerId: customerId,
     })
-    .sort({createdAt: -1})
-    .skip(skip)
-    .limit(limit);
+      .sort({ createdAt: -1 })
+      .skip(skip)
+      .limit(limit);
 
-    const isNext=totalShipments > skip + shipment.length;
+    const isNext = totalShipments > skip + shipment.length;
+
+    const shipmentStats = await Shipment.aggregate([
+      {
+        $match: {
+          customerId: customer._id,
+        },
+      },
+      {
+        $group: {
+          _id: "$status",
+          count: { $sum: 1 },
+        },
+      },
+    ]);
+
+    const statistics = {
+      total: totalShipments,
+      pending: 0,
+      confirmed: 0,
+      assigned: 0,
+      picked_up: 0,
+      in_transit: 0,
+      delivered: 0,
+      cancelled: 0,
+      failed: 0,
+    };
+
+    shipmentStats.forEach((item) => {
+      switch (item._id) {
+        case "pending":
+          statistics.pending = item.count;
+          break;
+
+        case "confirmed":
+          statistics.confirmed = item.count;
+          break;
+        case "assigned":
+          statistics.assigned = item.count;
+          break;
+        case "picked_up":
+          statistics.picked_up = item.count;
+          break;
+        case "in_transit":
+          statistics.in_transit = item.count;
+          break;
+        case "delivered":
+          statistics.delivered = item.count;
+          break;
+        case "cancelled":
+          statistics.cancelled = item.count;
+          break;
+        case "failed":
+          statistics.failed = item.count;
+          break;
+      }
+    });
 
     return {
       success: true,
@@ -63,6 +132,7 @@ export async function getCustomerDetails(params: {
         shipment: JSON.parse(JSON.stringify(shipment)),
         customer: JSON.parse(JSON.stringify(customer)),
         isNext,
+        statistics,
       },
     };
   } catch (e) {

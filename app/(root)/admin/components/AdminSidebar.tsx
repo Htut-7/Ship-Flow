@@ -34,21 +34,21 @@ function AdminSidebar() {
 
               <div>
                 <Link
-                  href={ROUTES.PENDING}
+                  href={ROUTES.CONFIRMED}
                   className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-gray-600 transition-colors hover:bg-blue-50 hover:text-blue-700"
                 >
                   <CiClock2 className="h-5 w-5 shrink-0" />
-                  Pending Shipments
+                  Confirmed Shipments
                 </Link>
               </div>
 
               <div>
                 <Link
-                  href={ROUTES.INTRANSIT}
+                  href={ROUTES.CANCELLED}
                   className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-gray-600 transition-colors hover:bg-blue-50 hover:text-blue-700"
                 >
                   <FaTruckFast className="h-5 w-5 shrink-0" />
-                  In Transit
+                  Cancelled Shipments
                 </Link>
               </div>
 

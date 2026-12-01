@@ -13,8 +13,8 @@ const ROUTES = {
 
   // ADMIN ROUTES
   ADMIN: "/admin",
-  PENDING: "/admin/pending",
-  INTRANSIT: "/admin/intransit",
+  CANCELLED: "/admin/cancelled",
+  CONFIRMED: "/admin/confirmed",
   Delivered: "/admin/delivered",
   CUSTOMERS: "/admin/customers",
   CHECKRIDERS: "/admin/checkRiders",
