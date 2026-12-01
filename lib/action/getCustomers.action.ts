@@ -49,7 +49,7 @@ export async function getCustomer(params: {
         const totalCustomers=await User.countDocuments(query);
 
         const customer=await User.find({
-            role: "Customer",
+           query
         }).select("-password")
         .skip(skip)
         .limit(limit);

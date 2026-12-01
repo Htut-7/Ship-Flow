@@ -1,3 +1,5 @@
+"use server";
+
 import { auth } from "@/auth";
 import dbConnect from "../dbConnect";
 import validateBody from "../validateBody";
@@ -33,7 +35,7 @@ export async function getShipments(params: GetShipmentsProps) : Promise<{
         const validatedData=validateBody(params,getShipmentsSchema);
         const {page=1, pageSize=10, status}=validatedData;
 
-        const skip=(Number(page)-1) * pageSize;
+        const skip=(Number(page)-1) * Number(pageSize);
         const limit=Number(pageSize);
 
         const totalShipments=await Shipment.countDocuments({status});
