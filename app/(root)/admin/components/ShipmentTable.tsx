@@ -5,7 +5,6 @@ import { Types } from "mongoose";
 import React from "react";
 import { CiCircleCheck } from "react-icons/ci";
 import { FcCancel } from "react-icons/fc";
-import { IoIosBicycle } from "react-icons/io";
 import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
 
@@ -146,12 +145,6 @@ function ShipmentTable({ shipments }: shipmentProps) {
                             <FcCancel size={19} />
                           </button>
                         </>
-                      )}
-
-                      {item.status === "confirmed" && (
-                        <button className="rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-blue-700">
-                          <IoIosBicycle size={21} />
-                        </button>
                       )}
                     </div>
                   </td>
