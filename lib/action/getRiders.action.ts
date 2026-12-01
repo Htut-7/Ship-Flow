@@ -4,7 +4,7 @@ import { auth } from "@/auth";
 import dbConnect from "../dbConnect";
 import validateBody from "../validateBody";
 import getRidersSchema from "../schema/getRidersSchema";
-import Rider, { IRider } from "@/database/rider.model";
+import User, { IUser } from "@/database/user.model";
 
 export async function getRiders(params: {
     page: number;
@@ -13,7 +13,7 @@ export async function getRiders(params: {
 }) : Promise<{
     success: boolean;
     data?: {
-        rider: IRider[];
+        rider: IUser[];
         isNext?: boolean;
     };
     message?: string;
@@ -43,10 +43,8 @@ export async function getRiders(params: {
             ]
         };
 
-        const totalRiders=await Rider.countDocuments(query);
-        const rider=await Rider.find({
-            query
-        }).select("-password")
+        const totalRiders=await User.countDocuments(query);
+        const rider=await User.find(query).select("-password")
         .skip(skip)
         .limit(limit);
 

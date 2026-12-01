@@ -38,19 +38,19 @@ export async function getCustomer(params: {
         const skip=(Number(page)-1) * Number(pageSize);
         const limit=Number(pageSize);
 
-        const query={
+        const query=search.trim() ? {
             role: "Customer",
             $or: [
                 {name: {$regex: search, $options: "i"}},
                 {email: {$regex: search, $options: "i"}},
             ]
+        } : {
+            role: "Customer",
         };
 
         const totalCustomers=await User.countDocuments(query);
 
-        const customer=await User.find({
-           query
-        }).select("-password")
+        const customer=await User.find(query).select("-password")
         .skip(skip)
         .limit(limit);
 
