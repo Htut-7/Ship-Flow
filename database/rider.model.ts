@@ -31,10 +31,6 @@ const riderSchema= new Schema(
             ],
             required: true,
         },
-        vehicleImage:{
-            type: String,
-            required: true,
-        },
         availability: {
             type: String,
             enum: ["available","unavailable"],

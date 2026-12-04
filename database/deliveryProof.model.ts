@@ -1,5 +1,5 @@
 import { Schema, Types, Document, model, models } from "mongoose";
-import Shipment from "./shipment.model";
+
 
 export interface IDelivery{
     shipmentId: Types.ObjectId;

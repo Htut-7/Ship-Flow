@@ -11,6 +11,8 @@ function RiderForm({ username, email }: riderProps) {
   const [type, setType] = useState("");
   const [number, setNumber] = useState("");
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
+  const [loading,setLoading]=useState(false);
+  const [error,setError]=useState(null);
 
   return (
     <div className="flex min-h-[calc(100vh-5rem)] items-center justify-center bg-slate-50 px-4 py-10">
@@ -167,11 +169,13 @@ function RiderForm({ username, email }: riderProps) {
                 </p>
               </div>
 
+              {error && <p className="text-sm text-red-500"></p>}
+
               <button
                 type="submit"
                 className="w-full rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-700 active:scale-[0.99]"
               >
-                Submit Application
+                {loading ? "Loading" : "Submit Application"}
               </button>
             </div>
           </form>
