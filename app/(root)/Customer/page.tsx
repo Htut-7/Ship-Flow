@@ -8,24 +8,7 @@ import { LuNavigation } from "react-icons/lu";
 import ServiceCard from "@/components/ServiceCard";
 import Sidebar from "./component/Sidebar";
 import Navbar from "@/components/Navbar";
-
-const services = [
-  {
-    title: "Total Shipments",
-    icon: <PiPackage />,
-    count: 0,
-  },
-  {
-    title: "In Transit",
-    icon: <LiaShippingFastSolid />,
-    count: 0,
-  },
-  {
-    title: "Delivered",
-    icon: <LuNavigation />,
-    count: 0,
-  },
-];
+import { getStatus } from "@/lib/action/getStatus.action";
 
 async function Page() {
   const session = await auth();
@@ -40,10 +23,36 @@ async function Page() {
     redirect(ROUTES.HOME);
   }
 
+  const result = await getStatus();
+
+  if (!result.success) {
+    throw new Error(result.message || "Failed to fetch customer shipment data");
+  }
+
+  const statistics = result.data?.statistics;
+
+  const services = [
+    {
+      title: "Total Shipments",
+      icon: <PiPackage />,
+      count: statistics?.total ?? 0,
+    },
+    {
+      title: "In Transit",
+      icon: <LiaShippingFastSolid />,
+      count: statistics?.in_transit ?? 0,
+    },
+    {
+      title: "Delivered",
+      icon: <LuNavigation />,
+      count: statistics?.delivered ?? 0,
+    },
+  ];
+
   return (
     <div className="min-h-screen bg-gray-50">
       <header className="border-b border-gray-200 bg-white">
-        <Navbar/>
+        <Navbar />
       </header>
 
       <div className="flex">

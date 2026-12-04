@@ -4,6 +4,7 @@ import ROUTES from "@/ROUTES";
 import Link from "next/link";
 import React from "react";
 import { CiBookmark, CiLocationOn } from "react-icons/ci";
+import { FaClipboardUser } from "react-icons/fa6";
 import { MdOutlineHistory, MdOutlineSpaceDashboard } from "react-icons/md";
 import { PiPackage } from "react-icons/pi";
 
@@ -58,6 +59,15 @@ function Sidebar() {
           >
             <MdOutlineHistory className="h-5 w-5 shrink-0" />
             History
+          </Link>
+        </div>
+
+        <div>
+          <Link href={ROUTES.RIDERAPPLICATION}
+            className="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-gray-600 transition-colors hover:bg-blue-50 hover:text-blue-700"
+          >
+            <FaClipboardUser className="h-5 w-5 shrink-0" />
+            Rider Application Form
           </Link>
         </div>
       </nav>

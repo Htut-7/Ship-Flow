@@ -10,6 +10,7 @@ const ROUTES = {
   SHIPMENT: "/Customer/shipment",
   TRACK: "/Customer/track",
   HISTORY: "/Customer/history",
+  RIDERAPPLICATION: "/Customer/application",
 
   // ADMIN ROUTES
   ADMIN: "/admin",

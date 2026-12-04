@@ -1,8 +1,24 @@
 import React from 'react'
+import Sidebar from '../component/Sidebar'
+import Navbar from '@/components/Navbar'
+import MyShipments from '@/components/MyShipments'
 
 function page() {
   return (
-    <div>page</div>
+    <div className="min-h-screen bg-gray-50">
+      <header className="border-b border-gray-200 bg-white">
+        <Navbar />
+      </header>
+
+      <div className="flex min-h-[calc(100vh-73px)]">
+        <Sidebar />
+
+        <main className="min-w-0 flex-1 px-4 py-6 md:px-6 lg:px-8">
+          <MyShipments/>
+        </main>
+
+        </div>
+      </div>
   )
 }
 
