@@ -1,6 +1,10 @@
 "use client";
 
+import { riderApplication } from "@/lib/action/riderApplication.action";
 import React, { useState } from "react";
+import { toast } from "react-toastify";
+import { useRouter } from "next/navigation";
+import ROUTES from "@/ROUTES";
 
 interface riderProps {
   username: string;
@@ -11,8 +15,43 @@ function RiderForm({ username, email }: riderProps) {
   const [type, setType] = useState("");
   const [number, setNumber] = useState("");
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
-  const [loading,setLoading]=useState(false);
-  const [error,setError]=useState(null);
+  const [loading, setLoading] = useState(false);
+  const router=useRouter();
+
+  const formHandler = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    if (loading) return;
+
+    if (!type || !number || !selectedImage) {
+      toast.error("Please fill in all fields");
+      return;
+    }
+
+    try {
+      const result = await riderApplication({
+        vehicleType: type,
+        vehicleNumber: number,
+        vehicleImage: selectedImage,
+      });
+
+     
+
+      if (!result.success) {
+        throw new Error(result.message || "Failed to submit the application");
+      }
+
+      toast.success(result.message);
+      setNumber("");
+      setType("");
+      setSelectedImage(null);
+      router.push(ROUTES.CUSTOMER);
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "something went wrong");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className="flex min-h-[calc(100vh-5rem)] items-center justify-center bg-slate-50 px-4 py-10">
@@ -42,7 +81,7 @@ function RiderForm({ username, email }: riderProps) {
         </div>
 
         <div className="px-8 py-8">
-          <form className="space-y-6">
+          <form className="space-y-6" onSubmit={formHandler}>
             <div>
               <h3 className="mb-1 text-base font-semibold text-slate-800">
                 Personal Information
@@ -100,7 +139,7 @@ function RiderForm({ username, email }: riderProps) {
                   >
                     <option value="">Select vehicle type</option>
                     <option value="car">Car</option>
-                    <option value="motorcycle">Motorcycle</option>
+                    <option value="bike">Bike</option>
                     <option value="van">Van</option>
                   </select>
                 </div>
@@ -168,8 +207,6 @@ function RiderForm({ username, email }: riderProps) {
                   will receive rider access after your application is approved.
                 </p>
               </div>
-
-              {error && <p className="text-sm text-red-500"></p>}
 
               <button
                 type="submit"
