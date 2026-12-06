@@ -3,6 +3,7 @@ import React from "react";
 import Image from "next/image";
 import { GoChecklist } from "react-icons/go";
 import { PiMailbox } from "react-icons/pi";
+import RiderAction from "./RiderAction";
 
 async function RiderApplication() {
   const result = await getRiderApplication({
@@ -135,12 +136,12 @@ async function RiderApplication() {
                         </div>
                       </div>
                     </div>
+                    <RiderAction applicationId={item._id.toString()} />
                   </div>
                 </div>
               ))}
             </div>
           )}
-          {/* action button */}
         </div>
       </div>
     </div>
