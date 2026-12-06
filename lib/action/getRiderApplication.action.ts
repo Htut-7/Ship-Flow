@@ -9,6 +9,12 @@ import validateBody from "../validateBody";
 import getRiderApplicationSchema from "../schema/getRiderApplicationSchema";
 import { QueryFilter } from "mongoose";
 
+interface populateUser{
+  _id: string;
+  name: string;
+  email: string;
+  image?: string;
+}
 
 export async function getRiderApplication(params: {
   page: number;
@@ -16,7 +22,14 @@ export async function getRiderApplication(params: {
 }): Promise<{
   success: boolean;
   data?: {
-    application: IRiderApplication[];
+    application: {
+      _id: string;
+      userId: populateUser;
+      vehicleType: string;
+      vehicleNumber: string;
+      vehicleImage: string;
+      status: "pending" | "approved" | "rejected"
+    }[];
     isNext?: boolean;
   };
   message?: string;
