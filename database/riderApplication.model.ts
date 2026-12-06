@@ -1,6 +1,7 @@
 import { Schema, Types, Document, models, model } from "mongoose";
 
 export interface IRiderApplication{
+    _id: Types.ObjectId;
     userId: Types.ObjectId;
     vehicleType: string;
     vehicleNumber: string;
