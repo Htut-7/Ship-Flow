@@ -4,7 +4,6 @@ export interface IRider{
     userId: Types.ObjectId;
     vehicleType: string;
     vehicleNumber: string;
-    vehicleImage: string;
     availability: string;
     isActive: boolean;
 }
@@ -20,10 +19,6 @@ const riderSchema= new Schema(
         },
         vehicleType: {
             type: String,
-            required: true,
-        },
-        vehicleNumber: {
-            type: String,
             enum: [
                 "car",
                 "bike",
@@ -31,11 +26,15 @@ const riderSchema= new Schema(
             ],
             required: true,
         },
+        vehicleNumber: {
+            type: String,
+            required: true,
+        },
         availability: {
             type: String,
             enum: ["available","unavailable"],
             required: true,
-            default: "Unavailable",
+            default: "unavailable",
         },
         isActive: {
             type: Boolean,

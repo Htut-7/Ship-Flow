@@ -1,3 +1,5 @@
+"use server";
+
 import { auth } from "@/auth";
 import dbConnect from "../dbConnect";
 import validateBody from "../validateBody";
@@ -41,6 +43,8 @@ export async function riderApplication(params: {
       };
     }
 
+    let vehicleImageUrl="";
+
     if (vehicleImage && vehicleImage.size > 0) {
       if (!vehicleImage.type.startsWith("image/")) {
         throw new Error("Please upload valid image");
@@ -67,14 +71,14 @@ export async function riderApplication(params: {
       }
 
       const uploadedImage = await response.json();
-      existingApplication.vehicleImage = uploadedImage.sercure_url;
+       vehicleImageUrl = uploadedImage.secure_url;
     }
 
     await RiderApplication.create({
       userId,
       vehicleType,
       vehicleNumber,
-      vehicleImage,
+      vehicleImage: vehicleImageUrl,
     });
 
     return {

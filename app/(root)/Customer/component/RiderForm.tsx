@@ -1,6 +1,8 @@
 "use client";
 
+import { riderApplication } from "@/lib/action/riderApplication.action";
 import React, { useState } from "react";
+import { toast } from "react-toastify";
 
 interface riderProps {
   username: string;
@@ -12,7 +14,42 @@ function RiderForm({ username, email }: riderProps) {
   const [number, setNumber] = useState("");
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
   const [loading,setLoading]=useState(false);
-  const [error,setError]=useState(null);
+
+  const formHandler = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+  
+    if (loading) return;
+  
+    setLoading(true);
+  
+    try {
+      const result = await riderApplication({
+        vehicleType: type,
+        vehicleNumber: number,
+        vehicleImage: selectedImage,
+      });
+  
+      if (!result.success) {
+        toast.error(result.message || "Failed to submit application");
+        return;
+      }
+  
+      toast.success(result.message);
+  
+      setType("");
+      setNumber("");
+      setSelectedImage(null);
+  
+    } catch (e) {
+      toast.error(
+        e instanceof Error
+          ? e.message
+          : "Something went wrong while submitting the application",
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className="flex min-h-[calc(100vh-5rem)] items-center justify-center bg-slate-50 px-4 py-10">
@@ -42,7 +79,7 @@ function RiderForm({ username, email }: riderProps) {
         </div>
 
         <div className="px-8 py-8">
-          <form className="space-y-6">
+          <form className="space-y-6" onSubmit={formHandler}>
             <div>
               <h3 className="mb-1 text-base font-semibold text-slate-800">
                 Personal Information
@@ -168,8 +205,6 @@ function RiderForm({ username, email }: riderProps) {
                   will receive rider access after your application is approved.
                 </p>
               </div>
-
-              {error && <p className="text-sm text-red-500"></p>}
 
               <button
                 type="submit"
