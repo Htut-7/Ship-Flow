@@ -16,6 +16,7 @@ const ROUTES = {
   ADMIN: "/admin",
   CANCELLED: "/admin/cancelled",
   CONFIRMED: "/admin/confirmed",
+  ASSIGN: (id: string) => `/admin/confirmed/${id}`,
   Delivered: "/admin/delivered",
   CUSTOMERS: "/admin/customers",
   CHECKRIDERS: "/admin/checkRiders",

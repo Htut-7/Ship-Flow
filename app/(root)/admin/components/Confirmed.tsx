@@ -1,5 +1,7 @@
 
 import { getShipments } from "@/lib/action/getShipments.action";
+import ROUTES from "@/ROUTES";
+import Link from "next/link";
 import React from "react";
 
 async function Confirmed() {
@@ -163,12 +165,11 @@ async function Confirmed() {
                         </p>
                       </div>
                     </div>
-                    <button
-                      type="button"
+                    <Link href={ROUTES.ASSIGN(item._id.toString())}
                       className="rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
                     >
                       Assign Rider
-                    </button>
+                    </Link>
                   </div>
                 </div>
               ))}
