@@ -1,6 +1,7 @@
 import { Schema, Types, Document, model, models } from "mongoose";
 
 export interface IRider{
+    _id: Types.ObjectId;
     userId: Types.ObjectId;
     vehicleType: string;
     vehicleNumber: string;
@@ -34,7 +35,7 @@ const riderSchema= new Schema(
             type: String,
             enum: ["available","unavailable"],
             required: true,
-            default: "unavailable",
+            default: "available",
         },
         isActive: {
             type: Boolean,

@@ -1,9 +1,16 @@
 import { auth } from "@/auth";
 import dbConnect from "../dbConnect";
-import Rider, { IRider } from "@/database/rider.model";
+import Rider from "@/database/rider.model";
 import validateBody from "../validateBody";
 import getRidersSchema from "../schema/getRidersSchema";
 import User from "@/database/user.model";
+
+interface populatedRider{
+    _id: string;
+    name: string;
+    email: string;
+    image?: string;
+}
 
 export async function getRiders(params: {
     page: number;
@@ -12,7 +19,13 @@ export async function getRiders(params: {
 }) : Promise<{
     success: boolean;
     data?: {
-        rider: IRider[];
+        rider: {
+            _id: string;
+            userId: populatedRider;
+            vehicleType: string;
+            vehicleNumber: string;
+            availability: string;
+        }[];
         isNext?: boolean;
     };
     message?: string;
