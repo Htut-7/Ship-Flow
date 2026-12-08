@@ -1,10 +1,9 @@
-"use server";
-
 import { auth } from "@/auth";
 import dbConnect from "../dbConnect";
+import Rider, { IRider } from "@/database/rider.model";
 import validateBody from "../validateBody";
 import getRidersSchema from "../schema/getRidersSchema";
-import User, { IUser } from "@/database/user.model";
+import User from "@/database/user.model";
 
 export async function getRiders(params: {
     page: number;
@@ -13,7 +12,7 @@ export async function getRiders(params: {
 }) : Promise<{
     success: boolean;
     data?: {
-        rider: IUser[];
+        rider: IRider[];
         isNext?: boolean;
     };
     message?: string;
@@ -22,6 +21,7 @@ export async function getRiders(params: {
     await dbConnect();
 
     const session=await auth();
+
     const role=(session?.user as & {role: string}).role;
 
     if(!session?.user?.email || role !== "Admin"){
@@ -29,24 +29,32 @@ export async function getRiders(params: {
     }
 
     try{
-        const validatedData=validateBody(params, getRidersSchema);
+        const validatedData=validateBody(params,getRidersSchema);
         const {page=1, pageSize=10, search}=validatedData;
 
         const skip=(Number(page)-1) * Number(pageSize);
         const limit=Number(pageSize);
 
-        const query={
-            role: "Rider",
-            $or: [
-                {name: {$regex: search, $options: "i"}},
-                {email: {$regex: search, $options: "i"}},
-            ]
-        };
+        let userIds;
 
-        const totalRiders=await User.countDocuments(query);
-        const rider=await User.find(query).select("-password")
-        .skip(skip)
-        .limit(limit);
+        if(search){
+            const user=await User.find({
+                $or:[
+                    {name: {$regex: search, $options: "i"}},
+                    {email: {$regex: search, $options: "i"}},
+                ]
+            }).select("_id");
+
+            userIds=user.map((users)=>users._id);
+        }
+
+        const query=search ? {userId: {$in: userIds}} : {};
+
+        const totalRiders=await Rider.countDocuments(query);
+        const rider=await Rider.find(query)
+                    .populate("userId", "name email image")
+                    .skip(skip)
+                    .limit(limit)
 
         const isNext=totalRiders > skip + rider.length;
 
@@ -58,10 +66,12 @@ export async function getRiders(params: {
             }
         }
 
+       
+
     }catch(e){
         return{
             success: false,
-            message: e instanceof Error ? e.message : "something went wrong while fetching riders data",
+            message: e instanceof Error ? e.message : "Something went wrong while fetching riders data",
         }
     }
-}       
+}
