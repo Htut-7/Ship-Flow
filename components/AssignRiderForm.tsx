@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import { assignRider } from "@/lib/action/assignRider.action";
 
-type Rider = {
+interface Rider  {
   _id: string;
   userId: {
     name: string;
