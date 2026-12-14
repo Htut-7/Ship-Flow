@@ -54,11 +54,11 @@ function RiderBar() {
 
               <div>
                 <Link
-                  href={ROUTES.RIDERTRANSIT}
+                  href={ROUTES.RIDERASSIGN}
                   className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-gray-600 transition-colors hover:bg-blue-50 hover:text-blue-700"
                 >
                   <FaTruckFast className="h-5 w-5 shrink-0" />
-                  In Transit
+                  Assign Shipments
                 </Link>
               </div>
 

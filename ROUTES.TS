@@ -31,7 +31,7 @@ const ROUTES = {
   RIDER: "/rider",
   RIDERDELI: "/rider/Deliveries",
   RIDERPENDING: "/rider/Pending",
-  RIDERTRANSIT: "/rider/Transit",
+  RIDERASSIGN: "/rider/Assign",
   RIDERCOMPLETE: "/rider/Complete",
 };
 
