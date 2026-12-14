@@ -7,13 +7,29 @@ import validateBody from "../validateBody";
 import AssignShipmentSchema from "../schema/AssignShipmentSchema";
 import Rider from "@/database/rider.model";
 
+interface populatedRider{
+    _id: string;
+    userId: {
+        name: string;
+    }
+}
+
+interface populatedShipment{
+    _id: string;
+    trackingNumber: string;
+    sender: IShipement["sender"];
+    receiver: IShipement["receiver"];
+    riderId: populatedRider;
+    status: IShipement['status'];
+}
+
 export async function AssignShipment(params: {
     page?: number;
     pageSize?: number;
 }) : Promise<{
     success: boolean;
     data?: {
-        shipments: IShipement[];
+        shipments: populatedShipment[];
         isNext?: boolean;
     };
     message?: string;
@@ -51,6 +67,14 @@ export async function AssignShipment(params: {
 
         const totalShipments=await Shipment.countDocuments(query);
         const shipment=await Shipment.find(query)
+                        .populate({
+                            path: "riderId",
+                            select: "userId ",
+                            populate: {
+                                path: "userId",
+                                select: "name",
+                            }
+                        })
                         .skip(skip)
                         .limit(limit);
 
