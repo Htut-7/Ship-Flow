@@ -4,8 +4,8 @@ export type shipmentStatus =
   | "pending"
   | "confirmed"
   | "assigned"
+  | "pending_pickedup"
   | "picked_up"
-  | "in_transit"
   | "delivered"
   | "cancelled"
   | "failed";

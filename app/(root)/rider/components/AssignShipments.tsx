@@ -1,3 +1,4 @@
+import AssignActionButton from "@/components/AssignActionButton";
 import { AssignShipment } from "@/lib/action/AssignShipments.action";
 import React from "react";
 
@@ -226,6 +227,9 @@ async function AssignShipments() {
                         {item.receiver.address.region}
                       </p>
                     </div>
+                  </div>
+                  <div>
+                    <AssignActionButton />
                   </div>
                 </div>
               </div>
