@@ -1,4 +1,4 @@
-
+import PickUpActionButton from "@/components/PickUpActionButton";
 import { getPendingPickUp } from "@/lib/action/getPendingPickUp.action";
 import React from "react";
 
@@ -74,7 +74,9 @@ async function PendingPickup() {
                       {item.sender.phone}
                     </p>
                     <p className="text-slate-600">
-                      <span className="font-medium text-slate-800">Address:</span>{" "}
+                      <span className="font-medium text-slate-800">
+                        Address:
+                      </span>{" "}
                       {[
                         item.sender.address.addressLine1,
                         item.sender.address.addressLine2,
@@ -103,7 +105,9 @@ async function PendingPickup() {
                       {item.receiver.phone}
                     </p>
                     <p className="text-slate-600">
-                      <span className="font-medium text-slate-800">Address:</span>{" "}
+                      <span className="font-medium text-slate-800">
+                        Address:
+                      </span>{" "}
                       {[
                         item.receiver.address.addressLine1,
                         item.receiver.address.addressLine2,
@@ -138,6 +142,9 @@ async function PendingPickup() {
                   <p className="mt-1 text-sm font-semibold text-slate-900">
                     {item.deliveryFee.toLocaleString()} MMK
                   </p>
+                </div>
+                <div>
+                  <PickUpActionButton shipmentId={item._id.toString()}/>
                 </div>
               </div>
             </div>

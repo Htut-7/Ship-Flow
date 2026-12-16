@@ -52,10 +52,6 @@ export async function getPendingPickUp(params: {
     const totalShipment = await Shipment.countDocuments(query);
     const shipments = await Shipment.find(query).skip(skip).limit(limit);
 
-    if (shipments.length === 0) {
-      throw new Error("No pending pickup shipments found");
-    }
-
     const isNext = totalShipment > skip + shipments.length;
 
     return {
