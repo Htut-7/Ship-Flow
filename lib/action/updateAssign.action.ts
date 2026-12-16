@@ -1,13 +1,16 @@
+"use server";
+
 import { auth } from "@/auth";
 import dbConnect from "../dbConnect";
 import validateBody from "../validateBody";
 import updateAssignSchema from "../schema/updateAssignSchema";
 import Shipment from "@/database/shipment.model";
 import Rider from "@/database/rider.model";
+import { ZodError } from "zod";
 
 export async function updateAssign(params: {
     shipmentId: string;
-    response: "accept" | "deny"
+    response: "accept" | "reject"
 }) : Promise<{
     success: boolean;
     message?: string;
@@ -49,11 +52,12 @@ export async function updateAssign(params: {
             throw new Error("Shipment is no longer exists");
         }
 
-        if(response==="acceppt"){
+        if(response==="accept"){
             shipment.status="pending_pickedup";
         }else{
             shipment.status="confirmed";
             shipment.riderId=null;
+            rider.availability="available";
         }
 
         await shipment.save();
@@ -64,6 +68,10 @@ export async function updateAssign(params: {
         }
 
     }catch(e){
+        if(e instanceof ZodError){
+            console.log(e.issues);
+        }
+        console.log(e);
         return{
             success: false,
             message: e instanceof Error ? e.message : "Something went wrong while updating assign shipments",

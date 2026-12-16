@@ -229,7 +229,7 @@ async function AssignShipments() {
                     </div>
                   </div>
                   <div>
-                    <AssignActionButton />
+                    <AssignActionButton shipmentId={item._id.toString()}/>
                   </div>
                 </div>
               </div>

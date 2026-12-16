@@ -84,9 +84,9 @@ async function AllShipments() {
               </svg>
             </div>
           </div>
-          <p className="mt-3 text-3xl font-bold text-gray-900">
+          {/* <p className="mt-3 text-3xl font-bold text-gray-900">
             {shipment.filter((item) => item.status === "in_transit").length}
-          </p>
+          </p> */}
           <p className="mt-1 text-xs text-gray-400">Currently on the way</p>
         </div>
 
