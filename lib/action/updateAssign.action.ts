@@ -58,6 +58,7 @@ export async function updateAssign(params: {
             shipment.status="confirmed";
             shipment.riderId=null;
             rider.availability="available";
+            await rider.save();
         }
 
         await shipment.save();
