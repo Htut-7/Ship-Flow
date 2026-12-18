@@ -8,6 +8,7 @@ const ROUTES = {
   CUSTOMER: "/Customer",
   CREATE: "/Customer/Create",
   SHIPMENT: "/Customer/shipment",
+  MYSHIPMENT: (id: string)=> `/Customer/shipment/${id}`,
   TRACK: "/Customer/track",
   HISTORY: "/Customer/history",
   RIDERAPPLICATION: "/Customer/application",

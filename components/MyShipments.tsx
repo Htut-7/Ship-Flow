@@ -1,4 +1,6 @@
 import { fetchShipment } from "@/lib/action/fetchShipment.action";
+import ROUTES from "@/ROUTES";
+import Link from "next/link";
 import React from "react";
 
 async function MyShipments() {
@@ -184,8 +186,7 @@ async function MyShipments() {
                             : item.status === "cancelled" ||
                                 item.status === "failed"
                               ? "bg-rose-50 text-rose-700"
-                              : item.status === "in_transit" ||
-                                  item.status === "picked_up"
+                              : item.status === "picked_up"
                                 ? "bg-blue-50 text-blue-700"
                                 : item.status === "confirmed" ||
                                     item.status === "assigned"
@@ -243,7 +244,7 @@ async function MyShipments() {
                       </div>
 
                       <div className="flex items-center gap-2 text-sm font-medium text-blue-600">
-                        <span>Shipment Information</span>
+                        <Link href={ROUTES.MYSHIPMENT(item._id.toString())}>Shipment Information</Link>
                         <svg
                           className="h-4 w-4"
                           fill="none"

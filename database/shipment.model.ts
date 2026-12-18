@@ -43,6 +43,8 @@ export interface IShipement {
   weight: number;
   deliveryFee: number;
   status: shipmentStatus;
+  createdAt?: Date;
+  updatedAt?: Date;
 }
 
 export interface IShipementDoc extends IShipement, Document {}
