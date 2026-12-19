@@ -7,6 +7,11 @@ export interface IRider{
     vehicleNumber: string;
     availability: string;
     isActive: boolean;
+    currentLocation: {
+        latitude: number | null;
+        longitude: number | null;
+        updatedAt: Date | null;
+    }
 }
 
 export interface IRiderDoc extends IRider, Document{}
@@ -41,6 +46,20 @@ const riderSchema= new Schema(
             type: Boolean,
             required: true,
             default: true,
+        },
+        currentLocation: {
+            latitude: {
+                type: Number,
+                default: null,
+            },
+            longitude: {
+                type: Number,
+                default: null,
+            },
+            updatedAt: {
+                type: Date,
+                default: null,
+            }
         }
 
     },{timestamps: true}
