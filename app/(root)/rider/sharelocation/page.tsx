@@ -1,32 +1,59 @@
 "use client";
 
-import React from 'react'
-import { useEffect } from 'react';
+import { checkActiveShipments } from "@/lib/action/checkActiveShipments.action";
+import { updateRiderLocation } from "@/lib/action/updateRiderLocation.action";
+import React from "react";
+import { useEffect } from "react";
 
 function ShareLocation() {
+  useEffect(() => {
 
-    useEffect(()=>{
+    let watchId: number | null=null;
+
+
+    const startTracking=async()=>{
+        const result=await checkActiveShipments();
+
+        if(!result.success){
+            console.log(result.message);
+            return;
+        }
+
+        if(!result.hasActiveShipment){
+            console.log('No active shipment. Location tracking is off');
+            return;
+        }
+
         if(!navigator.geolocation){
             console.log("Location is not supported");
             return;
         }
 
-        const watchId=navigator.geolocation.watchPosition((position)=>{
-            console.log("Latitude",position.coords.latitude);
-            console.log("Longitude",position.coords.longitude);
-        });
+        watchId=navigator.geolocation.watchPosition(async(position)=>{
+            const locationResult=await updateRiderLocation({
+                latitude: position.coords.latitude,
+                longitude: position.coords.longitude,
+            });
 
-        console.log('Watch Position',watchId);
+            if(!locationResult.success){
+                console.log(result.message || "Failed to update rider's location");
+                return;
+            }
+            console.log(locationResult.message);
+        })
 
-        return()=>{
+
+    }
+    startTracking();
+
+    return()=>{
+        if(watchId !== null){
             navigator.geolocation.clearWatch(watchId);
         }
+    }
+  }, []);
 
-    },[]);
-
-  return (
-    <></>
-  )
+  return <></>;
 }
 
 export default ShareLocation;
