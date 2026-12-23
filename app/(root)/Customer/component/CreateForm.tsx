@@ -2,7 +2,7 @@
 
 import { CreateShipment } from "@/lib/action/CreateShipment.action";
 import React, { useState } from "react";
-import { toast } from "react-toastify"; 
+import { toast } from "react-toastify";
 
 function CreateForm() {
   const [sender, setSender] = useState({
@@ -31,37 +31,42 @@ function CreateForm() {
 
   const [description, setDescription] = useState("");
   const [weight, setWeight] = useState("");
-  const [loading,setLoading]=useState(false);
+  const [loading, setLoading] = useState(false);
+  const [payment, setPayment] = useState("");
+  const [pay, setPay] = useState("");
 
-  const createHandler=async(e:React.FormEvent<HTMLFormElement>)=>{
+  const createHandler = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    if(loading) return;
+    if (loading) return;
 
     setLoading(true);
 
-    try{
-      const result=await CreateShipment({
+    try {
+      const result = await CreateShipment({
         sender,
         receiver,
         weight: Number(weight),
         description,
+        paymentMethod: payment,
+        paymentPayer: pay,
       });
 
-      if(!result.success){
+      if (!result.success) {
         toast.error(result.message || "Failed to create shipment");
       }
 
-      const trackingNumber=(result.details as {trackingNumber?: string}).trackingNumber;
+      const trackingNumber = (result.details as { trackingNumber?: string })
+        .trackingNumber;
 
       toast.success(
-        `Shipment created successfully! Tracking Number: ${trackingNumber}`
+        `Shipment created successfully! Tracking Number: ${trackingNumber}`,
       );
 
       setSender({
         name: "",
         phone: "",
-        address:{
+        address: {
           addressLine1: "",
           addressLine2: "",
           township: "",
@@ -73,7 +78,7 @@ function CreateForm() {
       setReceiver({
         name: "",
         phone: "",
-        address:{
+        address: {
           addressLine1: "",
           addressLine2: "",
           township: "",
@@ -83,17 +88,18 @@ function CreateForm() {
       });
       setDescription("");
       setWeight("");
-
-    }catch(e){
+      setPayment("");
+      setPay("");
+    } catch (e) {
       toast.error(
-        e instanceof Error ? e.message : "Something went wrong while creating your shipment"
-      )
-    }finally{
+        e instanceof Error
+          ? e.message
+          : "Something went wrong while creating your shipment",
+      );
+    } finally {
       setLoading(false);
     }
-  }
-
- 
+  };
 
   return (
     <div className="mx-auto w-full max-w-6xl space-y-4 pb-6">
@@ -533,6 +539,118 @@ function CreateForm() {
                 onChange={(e) => setWeight(e.target.value)}
                 className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
               />
+            </div>
+
+            <div className="mt-5 space-y-5 border-t border-gray-100 pt-5 md:col-span-2">
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                  <svg
+                    className="h-5 w-5"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={1.8}
+                  >
+                    <rect x="2.5" y="5" width="19" height="14" rx="2" />
+                    <path d="M2.5 10h19M6 15h3" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 className="font-semibold text-gray-900">
+                    Payment Information
+                  </h3>
+                  <p className="text-xs text-gray-500">
+                    Choose your preferred payment method and payer.
+                  </p>
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <label className="text-sm font-medium text-gray-700">
+                  Payment Method <span className="text-red-500">*</span>
+                </label>
+
+                <select
+                  required
+                  value={payment}
+                  onChange={(e) => setPayment(e.target.value)}
+                  className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                >
+                  <option value="">Select payment method</option>
+                  <option value="COD">Cash on Delivery (COD)</option>
+                  <option value="KBZPay">KBZPay</option>
+                  <option value="AYAPay">AYA Pay</option>
+                  <option value="WavePay">WavePay</option>
+                  <option value="MPU">MPU Card</option>
+                  <option value="Card">Credit / Debit Card</option>
+                </select>
+              </div>
+
+              <div className="space-y-2">
+                <label className="text-sm font-medium text-gray-700">
+                  Who will pay the delivery fee?{" "}
+                  <span className="text-red-500">*</span>
+                </label>
+
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {[
+                    {
+                      value: "Sender",
+                      title: "Sender",
+                      description: "Paid by the sender",
+                    },
+                    {
+                      value: "Receiver",
+                      title: "Receiver",
+                      description: "Paid by the receiver",
+                    },
+                  ].map((item) => (
+                    <label
+                      key={item.value}
+                      className={`flex cursor-pointer items-center gap-3 rounded-xl border p-4 transition ${
+                        pay === item.value
+                          ? "border-blue-500 bg-blue-50 ring-1 ring-blue-500"
+                          : "border-gray-200 bg-white hover:border-gray-300"
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name="paymentPayer"
+                        value={item.value}
+                        checked={pay === item.value}
+                        onChange={(e) => setPay(e.target.value)}
+                        className="h-4 w-4 accent-blue-600"
+                      />
+
+                      <div className="min-w-0">
+                        <p className="text-sm font-semibold text-gray-900">
+                          {item.title}
+                        </p>
+                        <p className="text-xs text-gray-500">
+                          {item.description}
+                        </p>
+                      </div>
+                    </label>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex items-start gap-2 rounded-lg bg-gray-50 p-3">
+                <svg
+                  className="mt-0.5 h-4 w-4 shrink-0 text-gray-500"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 11v5m0-8h.01" />
+                </svg>
+                <p className="text-xs leading-relaxed text-gray-500">
+                  Payment status will be marked as Pending when your shipment is
+                  created.
+                </p>
+              </div>
             </div>
           </div>
         </div>

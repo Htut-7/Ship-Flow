@@ -31,6 +31,8 @@ export async function CreateShipment(params: {
   };
   description?: string;
   weight: number;
+  paymentMethod: string;
+  paymentPayer: string;
 }) {
   await dbConnect();
 
@@ -44,7 +46,7 @@ export async function CreateShipment(params: {
 
   try {
     const validatedData = validateBody(params, CreateShipmentSchema);
-    const { sender, receiver, description, weight } = validatedData;
+    const { sender, receiver, description, weight, paymentMethod, paymentPayer } = validatedData;
 
     const trackingNumber = `SHP-${Date.now()}`;
 
@@ -59,6 +61,9 @@ export async function CreateShipment(params: {
       weight,
       deliveryFee,
       status: "pending",
+      paymentMethod,
+      paymentPayer,
+      paymentStatus: "Pending",
     });
 
     return {

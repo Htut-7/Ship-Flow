@@ -43,6 +43,9 @@ export interface IShipement {
   weight: number;
   deliveryFee: number;
   status: shipmentStatus;
+  paymentMethod: string;
+  paymentPayer: string;
+  paymentStatus: string;
   createdAt?: Date;
   updatedAt?: Date;
 }
@@ -166,6 +169,21 @@ const shipmentSchema = new Schema(
       required: true,
       default: "pending",
     },
+    paymentMethod: {
+      type: String,
+      enum: ["COD", "KBZPay", "AYAPay", "WavePay", "MPU", "Card"],
+      required: true,
+    },
+    paymentPayer: {
+      type: String,
+      enum: ["Sender","Receiver"],
+      required: true,
+    },
+    paymentStatus: {
+      type: String,
+      enum: ["Pending","Paid"],
+      required: true,
+    }
   },
   { timestamps: true },
 );
