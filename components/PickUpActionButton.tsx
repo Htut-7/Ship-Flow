@@ -2,6 +2,7 @@
 "use client";
 
 import { pickUp } from '@/lib/action/PickUp.action';
+import ROUTES from '@/ROUTES';
 import { useRouter } from 'next/navigation';
 import React from 'react'
 import { LuPackageCheck } from 'react-icons/lu';
@@ -20,6 +21,7 @@ function PickUpActionButton({shipmentId} : {shipmentId: string}) {
         }
 
         toast.success(result.message);
+        router.push(ROUTES.SHIPMENTDETAILS(shipmentId.toString()))
         router.refresh();
     }
 

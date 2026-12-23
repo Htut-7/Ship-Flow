@@ -34,6 +34,7 @@ const ROUTES = {
   RIDERPENDING: "/rider/Pending",
   RIDERASSIGN: "/rider/Assign",
   RIDERCOMPLETE: "/rider/Complete",
+  SHIPMENTDETAILS: (id:string)=> `/rider/Shipments/${id}`,
 };
 
 export default ROUTES;
