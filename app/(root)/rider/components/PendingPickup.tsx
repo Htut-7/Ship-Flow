@@ -143,8 +143,30 @@ async function PendingPickup() {
                     {item.deliveryFee.toLocaleString()} MMK
                   </p>
                 </div>
+
                 <div>
-                  <PickUpActionButton shipmentId={item._id.toString()}/>
+                  <p className="text-xs text-slate-500">Payment Method</p>
+                  <p className="mt-1 text-sm font-medium text-slate-800">
+                    {item.paymentMethod}
+                  </p>
+                </div>
+
+                <div>
+                  <p className="text-xs text-slate-500">Paid By</p>
+                  <p className="mt-1 text-sm font-medium text-slate-800">
+                    {item.paymentPayer}
+                  </p>
+                </div>
+
+                <div>
+                  <p className="text-xs text-slate-500">Payment Status</p>
+                  <p className="mt-1 text-sm font-semibold text-slate-800">
+                    {item.paymentStatus}
+                  </p>
+                </div>
+
+                <div className="sm:col-span-3 sm:flex sm:justify-end">
+                  <PickUpActionButton shipmentId={item._id.toString()} />
                 </div>
               </div>
             </div>

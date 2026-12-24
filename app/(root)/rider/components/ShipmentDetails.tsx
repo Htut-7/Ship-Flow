@@ -172,21 +172,75 @@ async function ShipmentDetails({ shipmentId }: { shipmentId: string }) {
         <div className="border-t border-slate-100 p-5 sm:p-6">
           <h3 className="mb-4 font-bold text-slate-900">Parcel Information</h3>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="rounded-xl bg-slate-50 p-4">
-              <p className="text-xs font-medium text-slate-400">
-                Parcel Description
-              </p>
-              <p className="mt-1 font-semibold text-slate-800">
-                {shipment?.parcelDescription}
-              </p>
-            </div>
+          <div className="border-t border-slate-100 p-5 sm:p-6">
+            <h3 className="mb-5 font-bold text-slate-900">
+              Parcel Information
+            </h3>
 
-            <div className="rounded-xl bg-slate-50 p-4">
-              <p className="text-xs font-medium text-slate-400">Delivery Fee</p>
-              <p className="mt-1 text-xl font-bold text-slate-900">
-                {shipment?.deliveryFee}
-              </p>
+            <div className="space-y-4">
+              <div className="rounded-xl bg-slate-50 p-4">
+                <p className="text-xs font-medium text-slate-400">
+                  Parcel Description
+                </p>
+                <p className="mt-1 text-sm font-semibold text-slate-800">
+                  {shipment?.parcelDescription || "Not provided"}
+                </p>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="rounded-xl bg-slate-50 p-4">
+                  <p className="text-xs font-medium text-slate-400">Weight</p>
+                  <p className="mt-1 text-sm font-semibold text-slate-800">
+                    {shipment?.weight} kg
+                  </p>
+                </div>
+
+                <div className="rounded-xl bg-slate-50 p-4">
+                  <p className="text-xs font-medium text-slate-400">
+                    Delivery Fee
+                  </p>
+                  <p className="mt-1 text-xl font-bold text-slate-900">
+                    {shipment?.deliveryFee.toLocaleString()} MMK
+                  </p>
+                </div>
+              </div>
+
+              <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+                <div className="mb-4 flex items-center justify-between">
+                  <h4 className="text-sm font-bold text-slate-900">
+                    Payment Information
+                  </h4>
+                  <span
+                    className={`rounded-full px-3 py-1 text-xs font-semibold ${
+                      shipment?.paymentStatus === "Paid"
+                        ? "bg-emerald-50 text-emerald-700"
+                        : "bg-amber-50 text-amber-700"
+                    }`}
+                  >
+                    {shipment?.paymentStatus}
+                  </span>
+                </div>
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <p className="text-xs font-medium text-slate-400">
+                      Payment Method
+                    </p>
+                    <p className="mt-1 text-sm font-semibold text-slate-800">
+                      {shipment?.paymentMethod}
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="text-xs font-medium text-slate-400">
+                      Paid By
+                    </p>
+                    <p className="mt-1 text-sm font-semibold text-slate-800">
+                      {shipment?.paymentPayer}
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
