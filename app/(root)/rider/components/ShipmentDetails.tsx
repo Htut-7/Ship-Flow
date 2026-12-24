@@ -173,10 +173,6 @@ async function ShipmentDetails({ shipmentId }: { shipmentId: string }) {
           <h3 className="mb-4 font-bold text-slate-900">Parcel Information</h3>
 
           <div className="border-t border-slate-100 p-5 sm:p-6">
-            <h3 className="mb-5 font-bold text-slate-900">
-              Parcel Information
-            </h3>
-
             <div className="space-y-4">
               <div className="rounded-xl bg-slate-50 p-4">
                 <p className="text-xs font-medium text-slate-400">
