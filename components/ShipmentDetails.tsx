@@ -1,4 +1,3 @@
-
 import { getShipmentDetails } from "@/lib/action/getShipmentDetails.action";
 import React from "react";
 import Image from "next/image";
@@ -22,16 +21,40 @@ async function ShipmentDetails({
   const rider = result.data?.rider;
 
   const statusSteps = [
-    { status: "pending", label: "Order Placed", description: "Your shipment request has been created." },
-    { status: "confirmed", label: "Shipment Confirmed", description: "Your shipment has been approved." },
-    { status: "assigned", label: "Rider Assigned", description: "A rider has been assigned to your shipment." },
-    { status: "pending_pickedup", label: "Rider Accepted", description: "Your rider has accepted the shipment." },
-    { status: "picked_up", label: "Picked Up", description: "Your parcel has been picked up." },
-    { status: "delivered", label: "Delivered", description: "Your parcel has been successfully delivered." },
+    {
+      status: "pending",
+      label: "Order Placed",
+      description: "Your shipment request has been created.",
+    },
+    {
+      status: "confirmed",
+      label: "Shipment Confirmed",
+      description: "Your shipment has been approved.",
+    },
+    {
+      status: "assigned",
+      label: "Rider Assigned",
+      description: "A rider has been assigned to your shipment.",
+    },
+    {
+      status: "pending_pickedup",
+      label: "Rider Accepted",
+      description: "Your rider has accepted the shipment.",
+    },
+    {
+      status: "picked_up",
+      label: "Picked Up",
+      description: "Your parcel has been picked up.",
+    },
+    {
+      status: "delivered",
+      label: "Delivered",
+      description: "Your parcel has been successfully delivered.",
+    },
   ];
 
   const statusIndex = statusSteps.findIndex(
-    (step) => step.status === shipment?.status
+    (step) => step.status === shipment?.status,
   );
 
   const isCancelled = shipment?.status === "cancelled";
@@ -76,7 +99,6 @@ async function ShipmentDetails({
   return (
     <div className="min-h-screen bg-slate-50 px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl space-y-6">
-
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-sm font-medium text-slate-500">
@@ -155,13 +177,14 @@ async function ShipmentDetails({
                   const current = index === statusIndex;
 
                   return (
-                    <div key={step.status} className="relative flex gap-4 pb-8 last:pb-0">
+                    <div
+                      key={step.status}
+                      className="relative flex gap-4 pb-8 last:pb-0"
+                    >
                       {index !== statusSteps.length - 1 && (
                         <div
                           className={`absolute left-[15px] top-8 h-full w-0.5 ${
-                            index < statusIndex
-                              ? "bg-blue-600"
-                              : "bg-slate-200"
+                            index < statusIndex ? "bg-blue-600" : "bg-slate-200"
                           }`}
                         />
                       )}
@@ -174,8 +197,18 @@ async function ShipmentDetails({
                         }`}
                       >
                         {completed ? (
-                          <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" stroke="currentColor" strokeWidth="3">
-                            <path d="m5 12 4 4L19 6" strokeLinecap="round" strokeLinejoin="round" />
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            className="h-4 w-4"
+                            stroke="currentColor"
+                            strokeWidth="3"
+                          >
+                            <path
+                              d="m5 12 4 4L19 6"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
                           </svg>
                         ) : (
                           <span className="h-2 w-2 rounded-full bg-current" />
@@ -184,9 +217,15 @@ async function ShipmentDetails({
 
                       <div className="flex-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <h3 className={`text-sm font-semibold ${
-                            current ? "text-blue-700" : completed ? "text-slate-900" : "text-slate-400"
-                          }`}>
+                          <h3
+                            className={`text-sm font-semibold ${
+                              current
+                                ? "text-blue-700"
+                                : completed
+                                  ? "text-slate-900"
+                                  : "text-slate-400"
+                            }`}
+                          >
                             {step.label}
                           </h3>
                           {current && (
@@ -208,9 +247,7 @@ async function ShipmentDetails({
         </div>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-
           <div className="space-y-6 lg:col-span-2">
-
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
               <h2 className="text-lg font-bold text-slate-900">
                 Delivery Information
@@ -270,7 +307,9 @@ async function ShipmentDetails({
 
               <div className="mt-5 divide-y divide-slate-100">
                 <div className="flex justify-between gap-4 py-4">
-                  <span className="text-sm text-slate-500">Parcel Description</span>
+                  <span className="text-sm text-slate-500">
+                    Parcel Description
+                  </span>
                   <span className="text-right text-sm font-medium text-slate-900">
                     {shipment?.parcelDescription || "No description provided"}
                   </span>
@@ -284,7 +323,9 @@ async function ShipmentDetails({
                 </div>
 
                 <div className="flex justify-between gap-4 py-4">
-                  <span className="text-sm text-slate-500">Shipment Created</span>
+                  <span className="text-sm text-slate-500">
+                    Shipment Created
+                  </span>
                   <span className="text-right text-sm font-medium text-slate-900">
                     {formatDate(shipment?.createdAt)}
                   </span>
@@ -301,7 +342,6 @@ async function ShipmentDetails({
           </div>
 
           <div className="space-y-6">
-
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
               <h2 className="text-lg font-bold text-slate-900">
                 Rider Information
@@ -359,7 +399,13 @@ async function ShipmentDetails({
               ) : (
                 <div className="mt-5 rounded-xl bg-slate-50 px-4 py-8 text-center">
                   <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-slate-200">
-                    <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6 text-slate-500" stroke="currentColor" strokeWidth="1.7">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      className="h-6 w-6 text-slate-500"
+                      stroke="currentColor"
+                      strokeWidth="1.7"
+                    >
                       <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" />
                       <path d="M4 21a8 8 0 0 1 16 0" strokeLinecap="round" />
                     </svg>
@@ -368,31 +414,85 @@ async function ShipmentDetails({
                     No Rider Assigned
                   </p>
                   <p className="mt-1 text-sm text-slate-500">
-                    Rider information will appear here once a rider has been assigned.
+                    Rider information will appear here once a rider has been
+                    assigned.
                   </p>
                 </div>
               )}
             </div>
 
             <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-              <div className="p-5">
-                <h2 className="text-lg font-bold text-slate-900">
-                  Payment Summary
-                </h2>
+              <div className="border-b border-slate-100 p-5">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h2 className="text-lg font-bold text-slate-900">
+                      Payment Summary
+                    </h2>
+                    <p className="mt-1 text-sm text-slate-500">
+                      Delivery charges and payment details.
+                    </p>
+                  </div>
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      className="h-5 w-5"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                    >
+                      <rect x="3" y="5" width="18" height="14" rx="2" />
+                      <path d="M3 10h18M7 15h3" strokeLinecap="round" />
+                    </svg>
+                  </div>
+                </div>
 
-                <div className="mt-5 flex items-center justify-between">
-                  <span className="text-sm text-slate-500">
-                    Delivery Fee
-                  </span>
-                  <span className="text-sm font-medium text-slate-900">
-                    {shipment?.deliveryFee?.toLocaleString()} MMK
-                  </span>
+                <div className="mt-5 rounded-xl bg-slate-50 p-4">
+                  <p className="text-sm text-slate-500">Total Delivery Fee</p>
+                  <p className="mt-1 text-2xl font-bold text-slate-900">
+                    {shipment?.deliveryFee?.toLocaleString()}{" "}
+                    <span className="text-sm font-semibold text-slate-500">
+                      MMK
+                    </span>
+                  </p>
+                </div>
+
+                <div className="mt-5 space-y-4">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-sm text-slate-500">
+                      Payment Method
+                    </span>
+                    <span className="text-sm font-semibold text-slate-900">
+                      {shipment?.paymentMethod}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-sm text-slate-500">Paid By</span>
+                    <span className="text-sm font-semibold text-slate-900">
+                      {shipment?.paymentPayer}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-sm text-slate-500">
+                      Payment Status
+                    </span>
+                    <span
+                      className={`rounded-full px-3 py-1 text-xs font-semibold ${
+                        shipment?.paymentStatus === "Paid"
+                          ? "bg-emerald-50 text-emerald-700"
+                          : "bg-amber-50 text-amber-700"
+                      }`}
+                    >
+                      {shipment?.paymentStatus}
+                    </span>
+                  </div>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between border-t border-slate-100 bg-slate-50 px-5 py-4">
-                <span className="font-semibold text-slate-900">
-                  Total Amount
+              <div className="flex items-center justify-between bg-slate-50 px-5 py-4">
+                <span className="text-sm font-semibold text-slate-700">
+                  Amount to Pay
                 </span>
                 <span className="text-lg font-bold text-blue-700">
                   {shipment?.deliveryFee?.toLocaleString()} MMK
