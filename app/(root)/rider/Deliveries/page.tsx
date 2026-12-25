@@ -1,6 +1,7 @@
 import Navbar from '@/components/Navbar'
 import React from 'react'
 import RiderBar from '../components/RiderBar'
+import History from '../components/History'
 
 function page() {
   return (
@@ -14,7 +15,7 @@ function page() {
           <RiderBar />
 
           <main className="min-w-0 flex-1 px-4 py-6 md:px-6 lg:px-8">
-            
+            <History/>
           </main>
         </div>
       </div>
