@@ -6,6 +6,12 @@ function DeliveryForm() {
   const [name, setName] = useState("");
   const [note, setNotes] = useState("");
 
+  const handleSubmit=(e: React.FormEvent<HTMLFormElement>)=>{
+    e.preventDefault();
+
+    
+  }
+
   return (
     <div>
       <div>
@@ -16,7 +22,7 @@ function DeliveryForm() {
         </p>
       </div>
 
-      <form>
+      <form onSubmit={handleSubmit}>
         <div>
           <label>Delivery Photo</label>
           <input

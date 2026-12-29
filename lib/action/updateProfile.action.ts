@@ -61,12 +61,9 @@ export async function updateProfile(params: {
     }
 
     if (image && image.size > 0) {
-      console.log("3. Image validation started");
       if (!image.type.startsWith("image/")) {
         throw new Error("Please upload valid image");
       }
-      
-      console.log("4. Image validation passed");
 
       const cloudinaryData = new FormData();
 
