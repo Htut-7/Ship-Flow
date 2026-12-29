@@ -280,7 +280,7 @@ async function History() {
                     </div>
 
                     <div className="flex justify-end border-t border-slate-100 bg-slate-50/60 px-4 py-3 sm:px-5">
-                      <ViewDetails />
+                      <ViewDetails shipmentId={item._id.toString()}/>
                     </div>
                   </div>
                 ))}
