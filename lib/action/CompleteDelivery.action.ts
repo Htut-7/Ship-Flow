@@ -1,3 +1,5 @@
+"use server";
+
 import { auth } from "@/auth";
 import dbConnect from "../dbConnect";
 import validateBody from "../validateBody";
@@ -54,8 +56,7 @@ export async function CompleteDelivery(params: {
 
         let photoUrl="";
 
-        if(!image || image.size=== 0){
-            throw new Error("Delivery photo is required");
+        if(image && image.size > 0){
             if(!image.type.startsWith('image/')){
                 throw new Error("Please upload valid image");
             }
@@ -92,6 +93,9 @@ export async function CompleteDelivery(params: {
         shipment.status="delivered";
         await shipment.save();
 
+        rider.availability="available";
+        await rider.save();
+
         return{
             success: true,
             message: "Shipment successfully delivered",
@@ -99,6 +103,7 @@ export async function CompleteDelivery(params: {
         
 
     }catch(e){
+        console.log(e);
         return{
             success: false,
             message: e instanceof Error ? e.message : "Something went wrong while updating the shipment to delivered",

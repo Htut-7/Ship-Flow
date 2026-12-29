@@ -13,6 +13,10 @@ async function ShipmentDetails({ shipmentId }: { shipmentId: string }) {
 
   const shipment = result.data?.shipment;
 
+  if(!shipment){
+    throw new Error('Shipment not found');
+  }
+
   return (
     <div className="mx-auto w-full max-w-5xl space-y-6">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
@@ -253,7 +257,7 @@ async function ShipmentDetails({ shipmentId }: { shipmentId: string }) {
           </p>
         </div>
 
-        <DeliverAction />
+        <DeliverAction shipmentId={shipment._id.toString()}/>
       </div>
     </div>
   );
